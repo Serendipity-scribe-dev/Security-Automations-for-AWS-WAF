@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WAF Demo Site</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 800px; margin: 40px auto; padding: 20px; }
+    .form-group { margin: 15px 0; }
+    input, textarea { width: 100%; padding: 8px; margin-top: 5px; border: 1px solid #ccc; border-radius: 4px; }
+    button { background: #0066cc; color: white; padding: 10px 20px; border: none; border-radius: 4px; cursor: pointer; }
+    .search-box { display: flex; gap: 10px; margin: 20px 0; }
+  </style>
+</head>
+<body>
+  <h1>WAF Security Automations Demo</h1>
+  <p>This is a demo site protected by AWS WAF.</p>
+
+  <h2>Search</h2>
+  <div class="search-box">
+    <input type="text" id="searchInput" placeholder="Search products..." />
+    <button onclick="doSearch()">Search</button>
+  </div>
+
+  <h2>Login</h2>
+  <form action="/login" method="GET">
+    <div class="form-group">
+      <label>Username:</label>
+      <input type="text" name="username" placeholder="Enter username" />
+    </div>
+    <div class="form-group">
+      <label>Password:</label>
+      <input type="password" name="password" placeholder="Enter password" />
+    </div>
+    <button type="submit">Login</button>
+  </form>
+
+  <h2>Comment</h2>
+  <form action="/comment" method="GET">
+    <div class="form-group">
+      <label>Your comment:</label>
+      <textarea name="comment" rows="4" placeholder="Leave a comment..."></textarea>
+    </div>
+    <button type="submit">Submit</button>
+  </form>
+
+  <h2>API Endpoint</h2>
+  <p>Test endpoint: <code>/api/user?id=1</code></p>
+  <button onclick="window.location.href='/api/user?id=1'">Call API</button>
+
+  <script>
+    function doSearch() {
+      const q = document.getElementById('searchInput').value;
+      window.location.href = '/search?q=' + encodeURIComponent(q);
+    }
+  </script>
+</body>
+</html>
