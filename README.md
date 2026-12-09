@@ -18,7 +18,7 @@ By deploying **Security Automations for AWS WAF (v4.1.3)** via **AWS CloudFormat
 
 ## System Architecture
 
-![System Architecture Diagram](assets/architecture-diagram.png)
+![System Architecture Diagram](assets/architecture-diagram.jpeg)
 
 ### How It Works
 
